@@ -72,6 +72,7 @@
         flex: 1; min-width: 0; min-height: 48px; padding: 10px 12px;
         border: 1.5px solid var(--line); border-radius: 10px;
         background: var(--panel); font-size: 17px; font-weight: 500;
+        text-transform: uppercase;
       }
       .search-row input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
       .btn {
@@ -417,6 +418,18 @@ const CODES={"WT916":0,"WT418":1,"WT426":2,"WT105":3,"WT106":4,"WT572":5,"WT573"
           return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
         });
       }
+      // 輸入永遠大楷：打字/貼上即轉，實際值都係大楷（中文站名不受影響）。
+      // IME 組字期間唔郁個值，組字完成（compositionend）先轉，免得打斷中文輸入。
+      function forceUpper(el, ev) {
+        if (ev && ev.isComposing) return;
+        var up = el.value.toUpperCase();
+        if (up === el.value) return;
+        var start = el.selectionStart, end = el.selectionEnd;
+        el.value = up;
+        if (start != null && end != null) {
+          try { el.setSelectionRange(start, end); } catch (e) { /* ignore */ }
+        }
+      }
       function minsOf(etaIso) {
         if (!etaIso) return null;
         return Math.floor((new Date(etaIso).getTime() - Date.now()) / 60000);
@@ -485,13 +498,13 @@ const CODES={"WT916":0,"WT418":1,"WT426":2,"WT105":3,"WT106":4,"WT572":5,"WT573"
         var h = "";
         h += '<div class="card"><h2 class="sec" style="margin-top:0">搜尋路線</h2>' +
           '<form class="search-row" onsubmit="return doRouteSearch(event)">' +
-          '<input id="routeInput" type="text" placeholder="路線號碼，例如 1A、68X、968" autocomplete="off" autocapitalize="characters" />' +
+          '<input id="routeInput" type="text" placeholder="路線號碼，例如 1A、68X、968" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" oninput="forceUpper(this,event)" oncompositionend="forceUpper(this)" />' +
           '<button class="btn" type="submit">搜尋</button></form>' +
           '<div id="routeResults"></div></div>';
 
         h += '<div class="card"><h2 class="sec" style="margin-top:0">搜尋車站</h2>' +
           '<form class="search-row" onsubmit="return doStopSearch(event)">' +
-          '<input id="stopInput" type="text" placeholder="站號（KT324）或站名（牛頭角下邨）" autocomplete="off" />' +
+          '<input id="stopInput" type="text" placeholder="站號（KT324）或站名（牛頭角下邨）" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" oninput="forceUpper(this,event)" oncompositionend="forceUpper(this)" />' +
           '<button class="btn" type="submit">搜尋</button></form>' +
           '<div id="stopResults"></div></div>';
 
