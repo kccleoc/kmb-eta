@@ -697,7 +697,7 @@ const CODES={"WT916":0,"WT418":1,"WT426":2,"WT105":3,"WT106":4,"WT572":5,"WT573"
           '<div class="cd-stop">' + esc(sel.nameTc) + '</div>' +
           '<div class="cd-dest">往 ' + esc(o.destTc) + '</div>';
         if (view.etaErr) {
-          h += '<p class="msg err">班次載入失敗，攞唔到即時班次。如果喺 Muse app 入面睇緊，preview 唔畀對外連線，要用 Safari／Chrome 開呢個檔案先睇到。30 秒後會自動重試。</p>';
+          h += '<p class="msg err">班次載入失敗，攞唔到即時班次。檢查網絡連線後再試，30 秒後會自動重試。</p>';
         } else if (!view.etas) {
           h += '<p class="spin">載入班次中…</p>';
         } else if (view.etas.length === 0 || !view.etas[0].eta) {
@@ -798,7 +798,7 @@ const CODES={"WT916":0,"WT418":1,"WT426":2,"WT105":3,"WT106":4,"WT572":5,"WT573"
             (o.code ? '（' + esc(o.code) + '）' : '') + '・' + distText(view.opposite.dist) + '</button>';
         }
         if (view.err) {
-          h += '<p class="msg err">班次載入失敗，攞唔到即時班次。如果喺 Muse app 入面睇緊，preview 唔畀對外連線，要用 Safari／Chrome 開呢個檔案先睇到。30 秒後會自動重試。</p>';
+          h += '<p class="msg err">班次載入失敗，攞唔到即時班次。檢查網絡連線後再試，30 秒後會自動重試。</p>';
         } else if (!view.rows) {
           h += '<p class="spin">載入班次中…</p>';
         } else if (view.rows.length === 0) {
